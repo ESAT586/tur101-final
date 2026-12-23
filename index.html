@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TUR101 Türk Dili I — Final 70+ Al Çık</title>
+<style>
+:root{
+  --bg:#0b0f17;--card:#131a26;--card2:#192233;--border:#263248;
+  --text:#f1f5f9;--muted:#94a3b8;--accent:#f43f5e;--blue:#38bdf8;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;padding-bottom:84px;font-size:15px;
+}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,15,23,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);padding:10px 14px;
+}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+h1{font-size:17px;font-weight:800;color:#fff;}
+.badge{
+  font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;
+  background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.4);
+  white-space:nowrap;
+}
+.sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;}
+.tab{
+  background:var(--card);border:1px solid var(--border);color:var(--muted);
+  padding:9px 6px;border-radius:10px;font-size:13px;font-weight:700;
+  text-align:center;cursor:pointer;
+}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+main{max-width:740px;margin:0 auto;padding:12px 12px 24px;}
+.panel{display:none;}
+.panel.active{display:block;}
+.info-strip{
+  background:linear-gradient(135deg,rgba(34,197,94,.14),rgba(56,189,248,.1));
+  border:1px solid rgba(34,197,94,.35);border-radius:12px;
+  padding:11px 13px;margin-bottom:12px;font-size:13.5px;
+}
+.info-strip b{color:#4ade80;}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:12px;
+}
+.card-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.card-h h2{font-size:15.5px;font-weight:800;color:#fda4af;}
+.pill{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;
+  background:var(--card2);color:var(--amber);white-space:nowrap;
+}
+.list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.list li{
+  background:var(--card2);padding:9px 11px;border-radius:10px;
+  border-left:3px solid var(--blue);font-size:14px;
+}
+.list li.trap{border-left-color:var(--red);}
+.list li.gold{border-left-color:var(--amber);}
+.list li.ok{border-left-color:var(--green);}
+.k{color:#fff;font-weight:800;}
+.hi{color:#38bdf8;font-weight:800;}
+.warn{color:#f87171;font-weight:800;}
+.grn{color:#4ade80;font-weight:800;}
+.amb{color:#fbbf24;font-weight:800;}
+
+.fc-bar,.score-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:10px;flex-wrap:wrap;
+}
+.score-bar{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:10px 13px;font-size:13.5px;font-weight:700;
+}
+.btn{
+  background:var(--card2);color:var(--text);border:1px solid var(--border);
+  padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;
+}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn.grn-btn{background:rgba(34,197,94,.2);color:#4ade80;border-color:rgba(34,197,94,.4);}
+.btn.red-btn{background:rgba(239,68,68,.18);color:#f87171;border-color:rgba(239,68,68,.4);}
+.fc-item{
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  padding:13px;margin-bottom:10px;cursor:pointer;
+}
+.fc-item.done{border-color:rgba(34,197,94,.45);opacity:.78;}
+.fc-q{font-weight:700;font-size:14.5px;color:#fff;}
+.fc-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);margin-right:6px;}
+.fc-ans{
+  display:none;margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.35);
+  color:#dcfce7;font-weight:700;font-size:14.5px;
+}
+.fc-item.open .fc-ans{display:block;}
+.fc-hint{font-size:12px;color:var(--muted);margin-top:6px;}
+.fc-item.open .fc-hint{display:none;}
+.fc-actions{display:none;gap:8px;margin-top:8px;}
+.fc-item.open .fc-actions{display:flex;}
+
+.q-box{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:12px;
+}
+.q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;}
+.q-txt{font-size:15px;font-weight:700;color:#fff;margin-bottom:11px;white-space:pre-line;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  text-align:left;background:var(--card2);border:1px solid var(--border);
+  color:var(--text);padding:11px 13px;border-radius:11px;font-size:14px;
+  font-weight:600;cursor:pointer;
+}
+.opt.correct{background:rgba(34,197,94,.22);border-color:var(--green);color:#dcfce7;}
+.opt.wrong{background:rgba(239,68,68,.22);border-color:var(--red);color:#fee2e2;}
+.opt:disabled{cursor:default;}
+.exp{
+  display:none;margin-top:10px;padding:9px 11px;border-radius:9px;
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);
+  font-size:13px;color:#e0f2fe;
+}
+.exp.show{display:block;}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <h1>📘 TUR101 Türk Dili I — Final</h1>
+    <span class="badge">18:00 · MYO 307</span>
+  </div>
+  <div class="sub">Öğr. Gör. Sena Doğancı · K365 Final Çalışma Kâğıdı (5 Konu · 36 Net Soru)</div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('ozet',this)">1. 5 Kart Özet</button>
+    <button class="tab" onclick="showTab('flash',this)">2. Hoca Kartları</button>
+    <button class="tab" onclick="showTab('quiz',this)">3. Final Testi (36)</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1 -->
+  <section id="ozet" class="panel active">
+    <div class="info-strip">
+      <b>Durum:</b> Vize <b>50 (%40 = 20p)</b> cepte. Finalden <b>50 al = GEÇTİN</b>, <b>65+ al = RAHAT!</b><br>
+      Sena Hoca'nın 12 Aralık'ta K365'e yüklediği <b>Final Çalışma Kâğıdı</b>'nda sadece <b>5 konu</b> var. Hepsi aşağıda!
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 1 · Türk Dilinin Söz Varlığı</h2><span class="pill">10 Soru Gelir</span></div>
+      <ul class="list">
+        <li><span class="hi">Kelime Yapma Yolları (5 Tane):</span><br>
+          • <span class="k">Türetme:</span> yapım ekiyle (<span class="grn">balık → balıkçı</span>)<br>
+          • <span class="k">Birleştirme:</span> iki kelimeyle (<span class="grn">ayçiçeği, çekyat, başöğretmen, kahverengi, akşamsefası, suçiçeği</span>)<br>
+          • <span class="k">Kalıplaşma:</span> çekim ekinin görevi dışında kullanılıp isim olması (<span class="amb">dolmuş, yazar, okur, girdi, uydu, toptan</span>)<br>
+          • <span class="k">Karma:</span> iki kelimenin hece/parçalarıyla (<span class="amb">akbil = akıllı bilet, arge, yarbay</span>)<br>
+          • <span class="k">Kısaltma:</span> baş harflerle (<span class="grn">TBMM, THY, GAP, ODTÜ</span>)
+        </li>
+        <li class="gold"><span class="amb">Derleme vs Tarama (ÇOK ÇIKAR):</span><br>
+          • <span class="k">Derleme:</span> <b>sözlü dilden</b> (halktan, yaşayan ağızlardan) kelime toplamak.<br>
+          • <span class="k">Tarama:</span> <b>eski yazılı eserlerden</b> kelime tespit etmek.
+        </li>
+        <li><span class="hi">Yabancı Kelimeler:</span> <span class="k">Yerleşmiş</span> (dilin sesine uymuş: <i>duvar, sandık</i>) vs <span class="k">Yerleşmemiş</span> (yabancı olduğu hemen belli: <i>oksijen, lokomotif</i>).</li>
+        <li><span class="hi">Deyim vs Atasözü:</span> <span class="k">Deyim</span> en az 2 kelime, genelde mecaz, <b>yargı YOK</b> (<i>küplere binmek</i>). <span class="k">Atasözü</span> <b>yargı bildirir</b>, öğüt verir.</li>
+        <li><span class="hi">İkileme &amp; Kalıp İfade:</span> İkilemeler tek birimdir, <span class="warn">aralarına virgül KONMAZ</span>, yerleri değişmez (<i>az çok</i> = karşıt; <i>yavaş yavaş</i> = tekrar; <i>gıcır gıcır</i> = yansıma; <i>eş dost / çoluk çocuk</i> = yakın anlam). <span class="k">Kalıp ifade:</span> belli durumlarda ortak söz (<i>Geçmiş olsun, Hayırlı olsun</i>).</li>
+        <li class="trap"><span class="warn">Terim – Jargon – Argo:</span><br>
+          • <span class="k">Terim:</span> bilim/sanat alanı, anlamı sabit (<i>üçgen</i>)<br>
+          • <span class="k">Jargon:</span> <b>meslek gruplarının</b> özel dili (hukukçular: <i>dava, temyiz, müvekkil</i>)<br>
+          • <span class="k">Argo:</span> bir grubun kendi arasında anlaştığı <b>gizli dil</b>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 2 · Ses Özellikleri &amp; Ses Olayları</h2><span class="pill">11 Soru Gelir</span></div>
+      <ul class="list">
+        <li><span class="hi">Büyük Ünlü Uyumu:</span> Hepsi kalın (<span class="k">a, ı, o, u</span>) veya hepsi ince (<span class="k">e, i, ö, ü</span>). Örnek uyan: <span class="grn">çocuklarımız</span>. Uymayanlar: <i>kitap, kalem (alıntı), anne, otobüs</i>.</li>
+        <li><span class="hi">Küçük Ünlü Uyumu:</span> Düzden → düz; yuvarlaktan → ya <span class="k">u, ü</span> ya <span class="k">a, e</span>. (İlk heceden sonra <span class="warn">o, ö bulunmaz</span>: <i>horoz, doktor, otobüs</i> uymaz.)</li>
+        <li class="ok"><span class="grn">Tonlulaşma (Ünsüz Yumuşaması):</span> <span class="k">p, ç, t, k → b, c, d, g/ğ</span> (<i>kitap→kitabı, dolap→dolaba, kanat→kanadı</i>).</li>
+        <li class="ok"><span class="grn">Ünsüz Benzeşmesi (Sertleşme):</span> Fıstıkçı Şahap sonrası <span class="k">d→t, c→ç, g→k</span> (<i>dolapta, sokakta</i>). <span class="k">Tonsuzlaşma:</span> <i>ilac &gt; ilaç</i>.</li>
+        <li><span class="hi">Ünlü Daralması:</span> <span class="k">-yor</span> eki önündeki a/e daralır: <i>başla-yor → <span class="k">başlıyor</span>, ara-yor → <span class="k">arıyor</span></i>.</li>
+        <li class="trap"><span class="warn">Göçüşme vs Aykırılaşma (HOCANIN TUZAĞI!):</span><br>
+          • <span class="k">Göçüşme (Metatez):</span> komşu seslerin yer değişimi (<i>toprak→torpak, köprü→körpü, kirpik→kiprik</i>).<br>
+          • <span class="warn">attar &gt; aktar</span> Göçüşme DEĞİL, <span class="amb">Aykırılaşma</span>dır! (İki 't'den biri 'k'ye dönüşmüş.)
+        </li>
+        <li class="gold"><span class="amb">Diğer 5 Hızlı Ses Olayı:</span><br>
+          • <span class="k">Ünlü birleşmesi:</span> <i>pazar ertesi → pazartesi</i>, <i>ne asıl → nasıl</i><br>
+          • <span class="k">Ünsüz ikizleşmesi:</span> vurguyla <i>aferin → afferin, evet → evvet</i><br>
+          • <span class="k">Süreklileşme:</span> <i>beg &gt; bey</i><br>
+          • <span class="k">Kalınlaşma:</span> <i>teñri &gt; tanrı</i> · <span class="k">İncelme:</span> <i>yaşıl &gt; yeşil</i>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 3 · Anlambilim</h2><span class="pill">11 Soru Gelir</span></div>
+      <ul class="list">
+        <li><span class="hi">Temel / Yan / Mecaz Anlam:</span><br>
+          • <span class="k">Temel:</span> ilk anlam (<i>buzdolabından soğuk su</i>)<br>
+          • <span class="k">Yan:</span> temel anlamdan kopmadan benzerlik (<i>gömleğin kolu, dağ başı</i>)<br>
+          • <span class="k">Mecaz:</span> tamamen uzaklaşmış (<i>ağır sözler, soğuk bakış, soğuk espri</i>)
+        </li>
+        <li><span class="hi">Eşseslilik vs Çokanlamlılık:</span><br>
+          • <span class="k">Eşseslilik (Sesteş):</span> yazılış aynı, anlamlar <span class="warn">İLGİSİZ</span> (<i>yüz: 100 / surat</i>)<br>
+          • <span class="k">Çokanlamlılık:</span> anlamlar <span class="grn">İLGİLİ</span> (<i>baş, oyun, kol</i>)<br>
+          • <span class="k">Eşanlamlı:</span> <i>okul – mektep, cevap – yanıt</i> · <span class="k">Karşıt:</span> <i>erken – geç</i>
+        </li>
+        <li><span class="hi">Deyim Aktarmaları &amp; Ad Aktarması:</span><br>
+          • <span class="k">İnsandan doğaya:</span> <i>dağ başı</i> · <span class="k">Doğadan insana:</span> <i>aslan gibi, tilki</i><br>
+          • <span class="k">Doğadaki nesneler arası:</span> <i>kuşburnu</i> · <span class="k">Somutlaştırma:</span> <i>ezmek = sindirmek</i><br>
+          • <span class="k">Duyular arası:</span> <i>sıcak ses, tatlı bakış</i><br>
+          • <span class="grn">Ad Aktarması:</span> benzetmesiz ilgili adla anma (<i>ekran = TV, salon alkışladı = seyirciler</i>)
+        </li>
+        <li class="trap"><span class="warn">Anlam Değişmeleri (HOCA BU 6 ÖRNEĞİ BİREBİR SORDU!):</span><br>
+          • <span class="k">Daralma:</span> <i>oğlan</i> (tüm çocuk → erkek çocuk)<br>
+          • <span class="k">Genişleme:</span> <i>yıldız</i> (gök cismi → ünlü sanatçı)<br>
+          • <span class="k">Genelleşme:</span> <i>selpak, dizel</i> (marka → tüm tür)<br>
+          • <span class="grn">İyileşme:</span> <i>yavuz</i> (kötü → iyi), <i>mareşal</i> (at bakıcısı → en yüksek rütbe)<br>
+          • <span class="warn">Kötüleşme (TUZAK!):</span> <i>uşak</i> (çocuk → hizmetçi), <i>herif</i> — <b>iyileşme DEĞİL!</b><br>
+          • <span class="k">Kayma:</span> <i>üzmek, ucuz</i>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 4 · Okuduğunu Anlama &amp; Sıralama</h2><span class="pill">4 Soru</span></div>
+      <ul class="list">
+        <li><span class="hi">Paragraf Analizi:</span> Olayda <b>engel</b> = kahramanın hedefini zorlaştıran kriz (örn. <i>bileğini burkması</i>); <b>sonuç</b> = olayın nasıl bittiği (<i>şampiyon yapması</i>).</li>
+        <li><span class="hi">Olay Sıralama Formülü:</span> <b>"Önce"</b> veya giriş tanıtan cümle <b>1. sırada</b>; mevsim/zaman akışı (<i>ekim/sonbahar → kış → bahar → yaz</i>); <b>"Sonunda"</b> cümlesi <b>en sonda</b>!</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>KART 5 · Sabahattin Ali: Kağnı &amp; Ses</h2><span class="pill">GARANTİ 4 Soru</span></div>
+      <ul class="list">
+        <li class="gold"><span class="amb">Yazar &amp; Tarihler:</span> <span class="k">Kağnı (1936)</span> ve <span class="k">Ses (1937)</span> — Yazarı <span class="grn">Sabahattin Ali</span> (aynı adlı hikâye kitaplarında yer alır).</li>
+        <li><span class="hi">Kağnı Hikâyesi:</span> Köyün güçlü ağası <span class="k">Mevlüt Ağa</span>'nın oğlu, fakir <span class="k">Sarı Mehmet</span>'i öldürür. Köyün ihtiyarları güçlü Mevlüt Ağa'nın yanında durup anneyi davacı olmaktan vazgeçirmeye çalışır. <span class="grn">Sarı Mehmet'in annesi:</span> <b>oğlu öldürülen, köyde arkasında duran kimsesi olmayan yaşlı ve çaresiz bir kadındır.</b> Oğlunun cesedini kağnıyla tek başına kasabaya götürür.</li>
+        <li><span class="hi">Ses Hikâyesi:</span> Yol yapımında çalışan <span class="k">Sivaslı Ali</span>, geçimini <span class="grn">oradan oraya giderek amelelik yaparak</span> sağlar (sabit adresi yoktur). Müzik öğretmeni onun harika saz/türkü sesini duyup Ankara'da sınava çağırır. Ali soğuk sınav odasında gerilip <i>"Ben o odada bir türlü sesimi bulamadım"</i> der.</li>
+        <li class="ok"><span class="grn">Ses Hikâyesinin Temel Düşüncesi:</span> <b>Köyden gelen doğal bir yeteneğin, yabancısı olduğu şehir ortamında kaybolması!</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="flash" class="panel">
+    <div class="fc-bar">
+      <div style="font-size:13px;color:var(--muted);">Dokun cevabı gör (<b id="fcDoneCount" style="color:#4ade80">0</b>/36 ezberlendi)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" onclick="toggleAllFC(true)">Hepsini Aç</button>
+        <button class="btn" onclick="toggleAllFC(false)">Kapat</button>
+        <button class="btn pri" onclick="shuffleFC()">Karıştır</button>
+      </div>
+    </div>
+    <div id="fcList"></div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="quiz" class="panel">
+    <div class="score-bar">
+      <div>Doğru: <span id="qRight" style="color:#4ade80">0</span> · Yanlış: <span id="qWrong" style="color:#f87171">0</span> · (<span id="qProg">0</span>/<span id="qTotal">36</span>)</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn red-btn" id="retryWrongBtn" onclick="startQuiz(true)" style="display:none;">Yanlışları Tekrarla</button>
+        <button class="btn pri" onclick="startQuiz(false)">Karıştır &amp; Başla</button>
+      </div>
+    </div>
+    <div id="quizResult" class="info-strip" style="display:none;"></div>
+    <div id="quizWrap"></div>
+  </section>
+</main>
+
+<script>
+const QS = [
+  // BÖLÜM 1: SÖZ VARLIĞI (10)
+  {b:"Söz Varlığı",q:"Aşağıdaki kelimelerden hangisi türetme yoluyla oluşturulmuştur?",opts:["ayçiçeği","çekyat","balıkçı","başöğretmen","kahverengi"],a:2,e:"'Balık' ismine '-çı' yapım eki getirilmiştir. Diğerleri iki kelimenin birleşmesiyle oluşmuş birleşik kelimelerdir."},
+  {b:"Söz Varlığı",q:"'TBMM' (Türkiye Büyük Millet Meclisi) ve 'THY' (Türk Hava Yolları) kelimeleri hangi yolla oluşturulmuştur?",opts:["Türetme","Derleme","Kalıplaşma","Kısaltma","Tarama"],a:3,e:"Kelimelerin baş harfleri bir araya getirilmiştir. Karmada ise hece/parçalar birleşir (akbil = akıllı bilet)."},
+  {b:"Söz Varlığı",q:"'Dolmuş', 'yazar' ve 'okur' kelimelerinde fiil çekim ekleri kendi görevleri dışında kullanılarak yeni isimler ortaya çıkmıştır. Bu kelime yapma yolu hangisidir?",opts:["Birleştirme","Kalıplaşma","Kısaltma","Derleme","Karma"],a:1,e:"'-muş' ve '-ar' çekim ekleri görevi dışında kullanılarak yeni isim yapmıştır: Kalıplaşma."},
+  {b:"Söz Varlığı",q:"Aşağıdakilerden hangisi bir TARAMA çalışmasıdır?",opts:["Köylerde yaşlılarla konuşarak sözlü dildeki unutulmuş kelimeleri toplamak","İki kelimenin hecelerini birleştirerek yeni kelime yapmak","Yabancı kelimeleri doğrudan Türkçeye almak","Kelimelerin baş harflerini birleştirmek","Eski yazılı eserlerdeki kelimeleri tespit edip dile kazandırmak"],a:4,e:"Tarama = eski yazılı eserlerden kelime bulmak. Derleme = sözlü dilden (insanlardan) kelime toplamak."},
+  {b:"Söz Varlığı",q:"Aşağıdakilerden hangisi en az iki kelimeden oluşan ve gerçek anlamı dışında kullanılan bir DEYİMDİR?",opts:["Küplere binmek","Su içmek","Kitap okumak","Okula gitmek","Yemek yemek"],a:0,e:"'Küplere binmek' = çok öfkelenmek. Gerçek anlamı dışında, yargı bildirmeyen deyimdir."},
+  {b:"Söz Varlığı",q:"Aşağıdakilerden hangisi yargı bildiren ve öğüt veren bir ATASÖZÜDÜR?",opts:["Gözden düşmek","Demir tavında dövülür","Etekleri zil çalmak","Göz kulak olmak","Ağzı kulaklarına varmak"],a:1,e:"Atasözü yargı bildirir ve yol gösterir (işlerin zamanında yapılması öğüdü). Diğerleri deyimdir."},
+  {b:"Söz Varlığı",q:"Aşağıdaki ikilemelerden hangisi KARŞIT (zıt) anlamlı kelimelerle kurulmuştur?",opts:["yavaş yavaş","gıcır gıcır","az çok","eş dost","çoluk çocuk"],a:2,e:"'Az' ile 'çok' karşıt anlamlıdır. (yavaş yavaş = tekrar, gıcır gıcır = yansıma, eş dost / çoluk çocuk = yakın anlam.)"},
+  {b:"Söz Varlığı",q:"Belli durumlarda herkesin kullandığı ortak sözlere 'kalıp ifade' denir. Hangisi yeni bir işe başlayan kişiye söylenen bir kalıp ifadedir?",opts:["Masa","Üçgen","Gıcır gıcır","Akbil","Hayırlı olsun"],a:4,e:"'Hayırlı olsun', 'Geçmiş olsun' gibi sözler belli durumlarda herkesin kullandığı kalıp ifadelerdir."},
+  {b:"Söz Varlığı",q:"Bir bilim ya da sanat alanına ait, anlamı sabit kelimeye 'terim' denir. Hangisi bir TERİMDİR?",opts:["kapı","su","masa","üçgen","kalem"],a:3,e:"'Üçgen' matematiğe ait anlamı sabit bir terimdir."},
+  {b:"Söz Varlığı",q:"Hukukçuların kendi aralarında kullandığı 'dava, temyiz, müvekkil' gibi özel dil ile bir grubun yalnızca kendi aralarında anlaşmak için kullandığı gizli dil sırasıyla hangisidir?",opts:["argo – jargon","jargon – argo","terim – deyim","ağız – şive","kalıp ifade – atasözü"],a:1,e:"Meslek grubunun özel dili = Jargon; grubun kendi arasındaki gizli dil = Argo."},
+  {b:"Söz Varlığı",q:"Dilin ses yapısına ve kurallarına uyarak yabancı olduğu artık fark edilmeyen 'duvar, sandık' gibi kelimelere ne ad verilir?",opts:["Yerleşmemiş yabancı kelimeler","Yerleşmiş yabancı kelimeler","Karma kelimeler","Kalıp ifadeler","Argo"],a:1,e:"Dilin kurallarına uymuşsa yerleşmiş (duvar, sandık); uymamış ve yabancı olduğu hemen belli ise yerleşmemiş (oksijen, lokomotif)."},
+
+  // BÖLÜM 2: SES ÖZELLİKLERİ VE SES OLAYLARI (10)
+  {b:"Ses Olayları",q:"Aşağıdaki kelimelerden hangisi Büyük Ünlü Uyumuna (kalınlık–incelik) UYAR?",opts:["kitap","kalem","çocuklarımız","anne","otobüs"],a:2,e:"Ço-cuk-la-rı-mız kelimesinin bütün ünlüleri kalındır (o, u, a, ı, ı). Kitap/kalem alıntı, anne/otobüs uymaz."},
+  {b:"Ses Olayları",q:"'Kitap' → 'kitabı', 'dolap' → 'dolaba', 'kanat' → 'kanadı' örneklerinde görülen ses olayı hangisidir?",opts:["Tonlulaşma (Ünsüz yumuşaması)","Tonsuzlaşma","Ünsüz türemesi","Ünlü kısalması","Kalınlaşma"],a:0,e:"p, ç, t, k sert ünsüzleri ünlüyle başlayan ek alınca b, c, d, g/ğ'ye dönüşür: Tonlulaşma (yumuşama)."},
+  {b:"Ses Olayları",q:"'Dolap' kelimesi '-da' ekini alınca 'dolapta', 'sokak' kelimesi 'sokakta' olur. Bu ses olayı hangisidir?",opts:["Tonlulaşma","Göçüşme","Ünsüz benzeşmesi","Ünsüz türemesi","Ünlü birleşmesi"],a:2,e:"Sert ünsüzden (p, k) sonra gelen yumuşak 'd', sertleşerek 't' olur: Ünsüz benzeşmesi (sertleşme)."},
+  {b:"Ses Olayları",q:"'Başla-yor' → 'başlıyor', 'ara-yor' → 'arıyor' biçiminde söylenir. Bu ses olayı hangisidir?",opts:["Ünlü genişlemesi","Ünlü düşmesi","Kalınlaşma","Ünsüz düşmesi","Ünlü daralması"],a:4,e:"'-yor' eki önündeki geniş ünlüler (a, e) daralarak (ı, i, u, ü) olur: Ünlü daralması."},
+  {b:"Ses Olayları",q:"Bazı ağızlarda 'toprak' kelimesi 'torpak', 'köprü' kelimesi 'körpü' şeklinde söylenir. Bu ses olayı hangisidir?",opts:["Ünsüz ikizleşmesi","Göçüşme (Metatez)","Aykırılaşma","Ünlü türemesi","Süreksizleşme"],a:1,e:"Komşu iki sesin yer değiştirmesine Göçüşme (metatez) denir."},
+  {b:"Ses Olayları",q:"'Pazar ertesi' söz grubunun zamanla 'pazartesi' biçimine girmesinde görülen ses olayı hangisidir?",opts:["Ünlü birleşmesi","Ünsüz ikizleşmesi","Göçüşme","Tonlulaşma","Ünlü genişlemesi"],a:0,e:"İki ünlü yan yana gelip biri düşerek birleşir (pazar ertesi → pazartesi): Ünlü birleşmesi (aşınma)."},
+  {b:"Ses Olayları",q:"Konuşma dilinde 'aferin' kelimesinin 'afferin', 'evet' kelimesinin vurguyla 'evvet' şeklinde söylenmesi hangi ses olayıdır?",opts:["Ünsüz tekleşmesi","Ünsüz düşmesi","Göçüşme","Ünsüz ikizleşmesi","Ünlü türemesi"],a:3,e:"Vurgu etkisiyle bir ünsüzün çift söylenmesine Ünsüz ikizleşmesi denir."},
+  {b:"Ses Olayları",q:"Aşağıdaki örnek – ses olayı eşleştirmelerinden hangisi YANLIŞTIR?",opts:["beg > bey : Süreklileşme","ilac > ilaç : Tonsuzlaşma","attar > aktar : Göçüşme","teñri > tanrı : Kalınlaşma","yaşıl > yeşil : İncelme"],a:2,e:"DİKKAT! attar > aktar Göçüşme DEĞİL, Aykırılaşma (dissimilasyon) örneğidir — aynı iki 't'den biri 'k'ye dönüşmüştür!"},
+  {b:"Ses Olayları",q:"Aşağıdaki kelimelerden hangisi Küçük Ünlü Uyumuna UYMAZ?",opts:["kapı","gözlük","horoz","çiçek","kuşlar"],a:2,e:"Küçük ünlü uyumunda 'o, ö' sadece ilk hecede bulunabilir; 'horoz' ikinci hecede 'o' taşıdığı için uymaz."},
+
+  // BÖLÜM 3: ANLAMBİLİM (10)
+  {b:"Anlambilim",q:"Aşağıdaki cümlelerin hangisinde 'soğuk' sözcüğü TEMEL anlamıyla kullanılmıştır?",opts:["Bize çok soğuk davrandı.","Buzdolabından soğuk bir su aldı.","Soğuk bir bakışla bizi süzdü.","Sürekli soğuk espriler yapıyordu.","Aralarında soğuk bir hava vardı."],a:1,e:"'Soğuk su' ısısı düşük demektir (akla gelen ilk = temel anlam). Diğerleri mecazdır."},
+  {b:"Anlambilim",q:"Aşağıdaki cümlelerin hangisinde 'kol' sözcüğü YAN anlamıyla kullanılmıştır?",opts:["Düşünce kolunu incitti.","Kolunu kaldırıp selam verdi.","Annesi onu kolundan tuttu.","Gömleğin kolu yırtılmış.","Kolundaki saate baktı."],a:3,e:"Gömleğin kolu, insan kolunu örttüğü için temel anlamdan kopmadan kazanılmış yan anlamdır."},
+  {b:"Anlambilim",q:"Aşağıdaki cümlelerin hangisinde 'ağır' sözcüğü MECAZ anlamıyla kullanılmıştır?",opts:["Bu ağır sözleri hak etmedim.","Valiz çok ağırdı.","Ağır kutuları birlikte taşıdık.","Demir, tahtadan ağırdır.","Çanta ağır gelince yere bıraktı."],a:0,e:"'Ağır söz' = kırıcı, incitici söz (gerçek tartı anlamından tamamen uzaklaşmış = mecaz)."},
+  {b:"Anlambilim",q:"'Yüz' sözcüğü hem '100 sayısı' hem de 'surat, çehre' anlamına gelir ve iki anlam arasında ilgi yoktur. Bu ilişki hangisidir?",opts:["Eşanlamlılık","Karşıt anlamlılık","Anlam genişlemesi","Ad aktarması","Eşseslilik"],a:4,e:"Yazılışı/söylenişi aynı ama anlamları ilgisizse Eşseslilik (sesteşlik). İlgili olsaydı çokanlamlılık olurdu."},
+  {b:"Anlambilim",q:"'Okul – mektep' sözcük çifti arasındaki anlam ilişkisi nedir?",opts:["Karşıt anlamlılık","Eşseslilik","Eşanlamlılık","Anlam daralması","Duyular arası aktarma"],a:2,e:"Okul (Türkçe) ile mektep (alıntı) aynı anlamı karşılar: Eşanlamlılık."},
+  {b:"Anlambilim",q:"'Baş' sözcüğünün 'insan başı, dağın başı, satır başı, işin başı' gibi birbiriyle ilgili birçok anlamda kullanılması nedir?",opts:["Eşseslilik","Karşıt anlamlılık","Anlam kötüleşmesi","Çokanlamlılık","Kısaltma"],a:3,e:"Bütün anlamlar ilk anlamla ilgili olduğu için eşseslilik değil Çokanlamlılıktır."},
+  {b:"Anlambilim",q:"Doğadaki hayvanların adlarının insan özelliklerini anlatmak için kullanılması ('aslan gibi', 'tilki') hangi deyim aktarmasıdır?",opts:["İnsandan doğaya","Doğadan insana","Duyular arasında aktarma","Somutlaştırma","Ad aktarması"],a:1,e:"Doğadaki varlık/hayvan özellikleri insana aktarılmıştır: Doğadan insana aktarma."},
+  {b:"Anlambilim",q:"'Salondakiler gösteriyi ayakta alkışladı' veya 'ekran = televizyon' örneklerinde bir şeyi kendi adıyla değil ilgili başka bir şeyin adıyla anmaya ne denir?",opts:["Ad aktarması","Anlam genişlemesi","Eşseslilik","Somutlaştırma","Duyular arasında aktarma"],a:0,e:"Benzetme amacı gütmeden ilgili başka adla anmak: Ad aktarması (mecaz-ı mürsel)."},
+  {b:"Anlambilim",q:"'Sıcak ses' ve 'tatlı gülüş' ifadelerinde görülen aktarma türü hangisidir?",opts:["İnsandan doğaya","Doğadan insana","Ad aktarması","Somutlaştırma","Duyular arasında aktarma"],a:4,e:"Dokunma/tatma duyusuna ait kavramlar işitme/görme duyusuna aktarılmıştır: Duyular arasında aktarma."},
+  {b:"Anlambilim",q:"Aşağıdaki sözcük – anlam olayı eşleştirmelerinden hangisi YANLIŞTIR?",opts:["oğlan (çocuk → erkek çocuk) : Anlam daralması","yıldız (gök cismi → ünlü sanatçı) : Anlam genişlemesi","selpak (marka → bütün kâğıt mendiller) : Genelleşme","uşak (küçük, çocuk → hizmetçi) : Anlam iyileşmesi","mareşal (at bakıcısı → en yüksek rütbe) : Anlam iyileşmesi"],a:3,e:"TUZAK! 'Uşak' (çocuk → hizmetçi) Anlam İYİLEŞMESİ değil, Anlam KÖTÜLEŞMESİDİR!"},
+
+  // BÖLÜM 4: OKUDUĞUNU ANLAMA (2)
+  {b:"Okuduğunu Anlama",q:"Olayların oluş sırasına göre dizilişi hangisidir?\nI. Ekim ayında tarlaya buğday tohumları ekildi.\nII. Yaz gelince olgunlaşan buğdaylar biçildi.\nIII. Kış boyunca karın altında kalan filizler baharda hızla büyüdü.\nIV. Çiftçi önce tarlasını sürüp ekime hazırladı.",opts:["I – II – III – IV","IV – III – I – II","IV – I – III – II","I – IV – II – III","III – IV – I – II"],a:2,e:"'Önce' sözcüğü IV'ün başta olduğunu gösterir. Sonra mevsim sırası: ekim (I) → kış/bahar (III) → yaz (II)."},
+  {b:"Okuduğunu Anlama",q:"Olayların oluş sırasına göre dizilişi hangisidir?\nI. Sonunda dedesinin anlattığı hikâyeleri bir kitapta topladı.\nII. Merve, dedesinin anlattığı eski hikâyeleri çok severdi.\nIII. Her akşam dedesinin anlattıklarını defterine yazmaya başladı.\nIV. Bir gün bu hikâyelerin zamanla unutulacağından korktu.",opts:["II – III – IV – I","IV – II – III – I","I – II – III – IV","II – IV – III – I","III – II – IV – I"],a:3,e:"Hikâyeleri sevmesiyle başlar (II) → unutulma korkusu (IV) → deftere yazar (III) → 'sonunda' kitap yapar (I)."},
+
+  // BÖLÜM 5: KAĞNI VE SES (4)
+  {b:"Kağnı & Ses",q:"'Kağnı' (1936) ve 'Ses' (1937) hikâyeleri hangi yazarın aynı adlı hikâye kitaplarında yer alır?",opts:["Ömer Seyfettin","Sait Faik Abasıyanık","Refik Halit Karay","Reşat Nuri Güntekin","Sabahattin Ali"],a:4,e:"Kağnı (1936) ve Ses (1937), Sabahattin Ali'nin aynı adı taşıyan hikâye kitaplarında yer alır."},
+  {b:"Kağnı & Ses",q:"'Kağnı' hikâyesinde Sarı Mehmet'in annesini en iyi anlatan ifade hangisidir?",opts:["Köyün en zengin ailesinden gelen güçlü bir kadın","Oğlu öldürülen, köyde arkasında duran kimsesi olmayan yaşlı ve çaresiz bir kadın","Oğlunun katilinden intikam alan bir kadın","Köyden ayrılıp şehre yerleşen bir kadın","Mevlüt Ağa'nın akrabası olan bir kadın"],a:1,e:"Sarı Mehmet'in yaşlı annesinin kimsesi yoktur; köy ihtiyarları da güçlü Mevlüt Ağa'nın yanında durup kadını vazgeçirmeye çalışır."},
+  {b:"Kağnı & Ses",q:"'Ses' hikâyesinde Sivaslı Ali geçimini nasıl sağlamaktadır?",opts:["Öğretmenlik yapar.","Kendi dükkânını işletir.","Oradan oraya giderek amelelik yapar.","Bir müzik okulunda çalışır.","Ankara'da memurluk yapar."],a:2,e:"Ali, adresini soranlara bugün orada yarın burada amelelik yaptığını, sabit bir adresi olmadığını söyler."},
+  {b:"Kağnı & Ses",q:"'Ses' hikâyesinde işlenen temel düşünce aşağıdakilerden hangisidir?",opts:["Köyden gelen doğal bir yeteneğin, yabancısı olduğu şehir ortamında kaybolması","Şehir hayatının köy hayatından her zaman daha kolay olması","Çalışan herkesin mutlaka başarıya ulaşması","Müziğin insanları birbirinden uzaklaştırması","Paranın her sorunu çözmesi"],a:0,e:"Ali kendi doğal ortamında herkesi etkiler; Ankara'daki soğuk sınav odasında ise 'Ben o odada bir türlü sesimi bulamadım' der."}
+];
+
+let fcOrder = QS.map((_,i)=>i);
+let fcDone = new Set();
+
+function showTab(id, el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderFC(){
+  const wrap = document.getElementById('fcList');
+  wrap.innerHTML = '';
+  document.getElementById('fcDoneCount').textContent = fcDone.size;
+  fcOrder.forEach(idx=>{
+    const item = QS[idx];
+    const div = document.createElement('div');
+    div.className = 'fc-item' + (fcDone.has(idx)?' done':'');
+    div.innerHTML = `
+      <div class="fc-q"><span class="fc-tag">[${item.b}]</span>${item.q.replace(/\n/g,'<br>')}</div>
+      <div class="fc-hint">👆 Cevabı görmek için dokun</div>
+      <div class="fc-ans">✓ ${item.opts[item.a]}<div style="font-weight:500;font-size:12.5px;color:#cbd5e1;margin-top:4px;">${item.e}</div></div>
+      <div class="fc-actions">
+        <button class="btn grn-btn" onclick="markFC(event,${idx},true)">✓ Biliyorum</button>
+        <button class="btn red-btn" onclick="markFC(event,${idx},false)">↺ Tekrar Bak</button>
+      </div>`;
+    div.onclick = (e)=>{ if(e.target.tagName==='BUTTON') return; div.classList.toggle('open'); };
+    wrap.appendChild(div);
+  });
+}
+function markFC(e,idx,ok){ e.stopPropagation(); if(ok) fcDone.add(idx); else fcDone.delete(idx); renderFC(); }
+function toggleAllFC(open){ document.querySelectorAll('.fc-item').forEach(el=>el.classList.toggle('open',open)); }
+function shuffleFC(){
+  for(let i=fcOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]];}
+  renderFC();
+}
+
+let curList=[], rightC=0, wrongIds=new Set(), answered=0;
+function shuffleArr(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function startQuiz(onlyWrong){
+  const pool = onlyWrong && wrongIds.size ? Array.from(wrongIds) : QS.map((_,i)=>i);
+  curList = shuffleArr(pool);
+  rightC=0; answered=0; wrongIds=new Set();
+  document.getElementById('qRight').textContent='0';
+  document.getElementById('qWrong').textContent='0';
+  document.getElementById('qProg').textContent='0';
+  document.getElementById('qTotal').textContent=curList.length;
+  document.getElementById('retryWrongBtn').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+
+  const wrap = document.getElementById('quizWrap');
+  wrap.innerHTML='';
+  const letters=['A','B','C','D','E'];
+  curList.forEach((qIdx,pos)=>{
+    const item=QS[qIdx];
+    const optPairs=shuffleArr(item.opts.map((t,i)=>({t,ok:i===item.a})));
+    const box=document.createElement('div');
+    box.className='q-box';
+    box.innerHTML=`
+      <div class="q-meta"><span>Soru ${pos+1} / ${curList.length}</span><span>${item.b}</span></div>
+      <div class="q-txt"></div>
+      <div class="opts"></div>
+      <div class="exp">${item.e}</div>`;
+    box.querySelector('.q-txt').textContent = item.q;
+    const optsDiv=box.querySelector('.opts');
+    const expDiv=box.querySelector('.exp');
+    optPairs.forEach((op,oi)=>{
+      const b=document.createElement('button');
+      b.className='opt';
+      b.textContent=`${letters[oi]}) ${op.t}`;
+      b.onclick=()=>{
+        const allBtns=optsDiv.querySelectorAll('.opt');
+        allBtns.forEach((x,xi)=>{ x.disabled=true; if(optPairs[xi].ok) x.classList.add('correct'); });
+        if(op.ok){ rightC++; } else { b.classList.add('wrong'); wrongIds.add(qIdx); }
+        answered++;
+        expDiv.classList.add('show');
+        document.getElementById('qRight').textContent=rightC;
+        document.getElementById('qWrong').textContent=wrongIds.size;
+        document.getElementById('qProg').textContent=answered;
+        if(wrongIds.size>0) document.getElementById('retryWrongBtn').style.display='inline-block';
+        if(answered===curList.length){
+          const pct=Math.round((rightC/curList.length)*100);
+          const res=document.getElementById('quizResult');
+          res.style.display='block';
+          res.innerHTML=`<b>Tur Bitti: ${rightC}/${curList.length} (%${pct})</b> — `+
+            (pct>=75 ? 'Sınavda 75+ hazır kanka! Yanlışlara 1 tur daha bak yeter.' : 'Yanlışları Tekrarla tuşuna basıp sıfırla, 10 dakikada oturur!');
+          window.scrollTo({top:0,behavior:'smooth'});
+        }
+      };
+      optsDiv.appendChild(b);
+    });
+    wrap.appendChild(box);
+  });
+}
+
+renderFC();
+startQuiz(false);
+</script>
+</body>
+</html>
