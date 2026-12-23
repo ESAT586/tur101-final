@@ -66,6 +66,13 @@ main{max-width:740px;margin:0 auto;padding:12px 12px 24px;}
 .list li.trap{border-left-color:var(--red);}
 .list li.gold{border-left-color:var(--amber);}
 .list li.ok{border-left-color:var(--green);}
+.tbl-wrap{overflow-x:auto;margin:6px 0 12px;}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card2);border-radius:10px;overflow:hidden;}
+table.t th{background:#1e293b;color:#94a3b8;font-size:11.5px;text-transform:uppercase;text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);}
+table.t td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45;}
+table.t tr:last-child td{border-bottom:none;}
+table.t tr.trap-row td{background:rgba(239,68,68,.12);}
+.subh{font-size:13px;font-weight:800;color:#38bdf8;margin:12px 0 6px;letter-spacing:.2px;}
 .k{color:#fff;font-weight:800;}
 .hi{color:#38bdf8;font-weight:800;}
 .warn{color:#f87171;font-weight:800;}
@@ -147,101 +154,119 @@ main{max-width:740px;margin:0 auto;padding:12px 12px 24px;}
   <section id="ozet" class="panel active">
     <div class="info-strip">
       <b>Durum:</b> Vize <b>50 (%40 = 20p)</b> cepte. Finalden <b>50 al = GEÇTİN</b>, <b>65+ al = RAHAT!</b><br>
-      Sena Hoca'nın 12 Aralık'ta K365'e yüklediği <b>Final Çalışma Kâğıdı</b>'nda sadece <b>5 konu</b> var. Hepsi aşağıda!
+      Her kavram tek satırda, tablo halinde. Önce tabloları gözünle tara → sonra <b>3. Final Testi</b>'ni çöz.
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>KART 1 · Türk Dilinin Söz Varlığı</h2><span class="pill">10 Soru Gelir</span></div>
-      <ul class="list">
-        <li><span class="hi">Kelime Yapma Yolları (5 Tane):</span><br>
-          • <span class="k">Türetme:</span> yapım ekiyle (<span class="grn">balık → balıkçı</span>)<br>
-          • <span class="k">Birleştirme:</span> iki kelimeyle (<span class="grn">ayçiçeği, çekyat, başöğretmen, kahverengi, akşamsefası, suçiçeği</span>)<br>
-          • <span class="k">Kalıplaşma:</span> çekim ekinin görevi dışında kullanılıp isim olması (<span class="amb">dolmuş, yazar, okur, girdi, uydu, toptan</span>)<br>
-          • <span class="k">Karma:</span> iki kelimenin hece/parçalarıyla (<span class="amb">akbil = akıllı bilet, arge, yarbay</span>)<br>
-          • <span class="k">Kısaltma:</span> baş harflerle (<span class="grn">TBMM, THY, GAP, ODTÜ</span>)
-        </li>
-        <li class="gold"><span class="amb">Derleme vs Tarama (ÇOK ÇIKAR):</span><br>
-          • <span class="k">Derleme:</span> <b>sözlü dilden</b> (halktan, yaşayan ağızlardan) kelime toplamak.<br>
-          • <span class="k">Tarama:</span> <b>eski yazılı eserlerden</b> kelime tespit etmek.
-        </li>
-        <li><span class="hi">Yabancı Kelimeler:</span> <span class="k">Yerleşmiş</span> (dilin sesine uymuş: <i>duvar, sandık</i>) vs <span class="k">Yerleşmemiş</span> (yabancı olduğu hemen belli: <i>oksijen, lokomotif</i>).</li>
-        <li><span class="hi">Deyim vs Atasözü:</span> <span class="k">Deyim</span> en az 2 kelime, genelde mecaz, <b>yargı YOK</b> (<i>küplere binmek</i>). <span class="k">Atasözü</span> <b>yargı bildirir</b>, öğüt verir.</li>
-        <li><span class="hi">İkileme &amp; Kalıp İfade:</span> İkilemeler tek birimdir, <span class="warn">aralarına virgül KONMAZ</span>, yerleri değişmez (<i>az çok</i> = karşıt; <i>yavaş yavaş</i> = tekrar; <i>gıcır gıcır</i> = yansıma; <i>eş dost / çoluk çocuk</i> = yakın anlam). <span class="k">Kalıp ifade:</span> belli durumlarda ortak söz (<i>Geçmiş olsun, Hayırlı olsun</i>).</li>
-        <li class="trap"><span class="warn">Terim – Jargon – Argo:</span><br>
-          • <span class="k">Terim:</span> bilim/sanat alanı, anlamı sabit (<i>üçgen</i>)<br>
-          • <span class="k">Jargon:</span> <b>meslek gruplarının</b> özel dili (hukukçular: <i>dava, temyiz, müvekkil</i>)<br>
-          • <span class="k">Argo:</span> bir grubun kendi arasında anlaştığı <b>gizli dil</b>.
-        </li>
-      </ul>
+      <div class="card-h"><h2>1. BÖLÜM · Türk Dilinin Söz Varlığı</h2><span class="pill">10 Soru</span></div>
+
+      <div class="subh">A) Yeni Kelime Nasıl Yapılır?</div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Yol</th><th>Ne Demek?</th><th>Örnek</th></tr>
+        <tr><td><span class="k">Türetme</span></td><td>Kelimeye yapım eki eklemek</td><td>balık → <span class="grn">balıkçı</span></td></tr>
+        <tr><td><span class="k">Birleştirme</span></td><td>İki kelimeyi yapıştırmak</td><td><span class="grn">ayçiçeği, çekyat, kahverengi, başöğretmen</span></td></tr>
+        <tr><td><span class="k">Kalıplaşma</span></td><td>Fiil ekinin görevini bırakıp isim olması</td><td><span class="amb">dolmuş, yazar, okur, uydu, girdi</span></td></tr>
+        <tr><td><span class="k">Karma</span></td><td>İki kelimenin parçalarını/hecelerini birleştirmek</td><td><span class="amb">akbil</span> (akıllı+bilet), <span class="amb">arge, yarbay</span></td></tr>
+        <tr><td><span class="k">Kısaltma</span></td><td>Sadece baş harfleri almak</td><td><span class="grn">TBMM, THY, GAP, ODTÜ</span></td></tr>
+      </table></div>
+
+      <div class="subh">B) Dile Kelime Kazandırma &amp; Yabancı Kelimeler</div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Kavram</th><th>Ne Demek?</th><th>Örnek / İpucu</th></tr>
+        <tr><td><span class="k">Derleme</span></td><td><b>Halkın konuşmasından</b> (sözlü dilden) toplamak</td><td>Köylerde yaşlılarla konuşup kaydetmek</td></tr>
+        <tr><td><span class="k">Tarama</span></td><td><b>Eski kitaplardan</b> (yazılı eserlerden) bulmak</td><td>Eski metinleri tarayıp çıkarmak</td></tr>
+        <tr><td><span class="k">Yerleşmiş Yabancı</span></td><td>Türkçeye iyice uymuş, yabancı olduğu belli değil</td><td><span class="grn">duvar, sandık</span></td></tr>
+        <tr><td><span class="k">Yerleşmemiş Yabancı</span></td><td>Söylerken yabancı olduğu hemen belli</td><td><span class="warn">oksijen, lokomotif</span></td></tr>
+      </table></div>
+
+      <div class="subh">C) Söz Öbekleri &amp; Özel Diller</div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Kavram</th><th>Ne Demek?</th><th>Örnek</th></tr>
+        <tr><td><span class="k">Deyim</span></td><td>En az 2 kelime, genelde mecaz, <b>yargı YOK</b></td><td>küplere binmek (çok öfkelenmek)</td></tr>
+        <tr><td><span class="k">Atasözü</span></td><td><b>Yargı bildirir</b>, öğüt verir</td><td>Demir tavında dövülür</td></tr>
+        <tr><td><span class="k">İkileme</span></td><td>Tek birim sayılır, <b>araya virgül KONMAZ</b></td><td>az çok (zıt), yavaş yavaş (tekrar), gıcır gıcır (yansıma), eş dost (yakın)</td></tr>
+        <tr><td><span class="k">Kalıp İfade</span></td><td>Belli durumlarda herkesin söylediği ortak söz</td><td>Geçmiş olsun, Hayırlı olsun</td></tr>
+        <tr><td><span class="k">Terim</span></td><td>Bilim veya sanat kelimesi, anlamı sabit</td><td>üçgen (matematik)</td></tr>
+        <tr><td><span class="k">Jargon</span></td><td><b>Meslek grubunun</b> kendi dili</td><td>Hukukçular: dava, temyiz, müvekkil</td></tr>
+        <tr><td><span class="k">Argo</span></td><td>Bir grubun kendi arasındaki <b>gizli dil</b></td><td>Sokak / özel grup gizli dili</td></tr>
+      </table></div>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>KART 2 · Ses Özellikleri &amp; Ses Olayları</h2><span class="pill">11 Soru Gelir</span></div>
-      <ul class="list">
-        <li><span class="hi">Büyük Ünlü Uyumu:</span> Hepsi kalın (<span class="k">a, ı, o, u</span>) veya hepsi ince (<span class="k">e, i, ö, ü</span>). Örnek uyan: <span class="grn">çocuklarımız</span>. Uymayanlar: <i>kitap, kalem (alıntı), anne, otobüs</i>.</li>
-        <li><span class="hi">Küçük Ünlü Uyumu:</span> Düzden → düz; yuvarlaktan → ya <span class="k">u, ü</span> ya <span class="k">a, e</span>. (İlk heceden sonra <span class="warn">o, ö bulunmaz</span>: <i>horoz, doktor, otobüs</i> uymaz.)</li>
-        <li class="ok"><span class="grn">Tonlulaşma (Ünsüz Yumuşaması):</span> <span class="k">p, ç, t, k → b, c, d, g/ğ</span> (<i>kitap→kitabı, dolap→dolaba, kanat→kanadı</i>).</li>
-        <li class="ok"><span class="grn">Ünsüz Benzeşmesi (Sertleşme):</span> Fıstıkçı Şahap sonrası <span class="k">d→t, c→ç, g→k</span> (<i>dolapta, sokakta</i>). <span class="k">Tonsuzlaşma:</span> <i>ilac &gt; ilaç</i>.</li>
-        <li><span class="hi">Ünlü Daralması:</span> <span class="k">-yor</span> eki önündeki a/e daralır: <i>başla-yor → <span class="k">başlıyor</span>, ara-yor → <span class="k">arıyor</span></i>.</li>
-        <li class="trap"><span class="warn">Göçüşme vs Aykırılaşma (HOCANIN TUZAĞI!):</span><br>
-          • <span class="k">Göçüşme (Metatez):</span> komşu seslerin yer değişimi (<i>toprak→torpak, köprü→körpü, kirpik→kiprik</i>).<br>
-          • <span class="warn">attar &gt; aktar</span> Göçüşme DEĞİL, <span class="amb">Aykırılaşma</span>dır! (İki 't'den biri 'k'ye dönüşmüş.)
-        </li>
-        <li class="gold"><span class="amb">Diğer 5 Hızlı Ses Olayı:</span><br>
-          • <span class="k">Ünlü birleşmesi:</span> <i>pazar ertesi → pazartesi</i>, <i>ne asıl → nasıl</i><br>
-          • <span class="k">Ünsüz ikizleşmesi:</span> vurguyla <i>aferin → afferin, evet → evvet</i><br>
-          • <span class="k">Süreklileşme:</span> <i>beg &gt; bey</i><br>
-          • <span class="k">Kalınlaşma:</span> <i>teñri &gt; tanrı</i> · <span class="k">İncelme:</span> <i>yaşıl &gt; yeşil</i>
-        </li>
-      </ul>
+      <div class="card-h"><h2>2. BÖLÜM · Ses Özellikleri &amp; Ses Olayları</h2><span class="pill">11 Soru</span></div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Ses Olayı</th><th>Ne Oluyor? (Basit Kural)</th><th>Hocanın Örneği</th></tr>
+        <tr><td><span class="k">Büyük Ünlü Uyumu</span></td><td>Tüm ünlüler ya kalın (a,ı,o,u) ya ince (e,i,ö,ü)</td><td><span class="grn">çocuklarımız</span> uyar · kitap, anne, otobüs uymaz</td></tr>
+        <tr><td><span class="k">Küçük Ünlü Uyumu</span></td><td>İlk heceden sonra <b>o, ö</b> olamaz</td><td><span class="warn">horoz, doktor, otobüs</span> uymaz</td></tr>
+        <tr><td><span class="k">Tonlulaşma (Yumuşama)</span></td><td>p, ç, t, k → <b>b, c, d, g/ğ</b> olur</td><td>kitap → <span class="grn">kitabı</span> · dolap → <span class="grn">dolaba</span> · kanat → <span class="grn">kanadı</span></td></tr>
+        <tr><td><span class="k">Ünsüz Benzeşmesi</span></td><td>Sert harften sonra d→<b>t</b>, c→<b>ç</b>, g→<b>k</b></td><td>dolap+da → <span class="grn">dolapta</span> · sokak+da → <span class="grn">sokakta</span></td></tr>
+        <tr><td><span class="k">Tonsuzlaşma</span></td><td>Sondaki yumuşak harfin sertleşmesi</td><td>ilac &gt; <span class="grn">ilaç</span></td></tr>
+        <tr><td><span class="k">Ünlü Daralması</span></td><td><b>-yor</b> eki önündeki a/e → ı/i/u/ü olur</td><td>başla-yor → <span class="grn">başlıyor</span> · ara-yor → <span class="grn">arıyor</span></td></tr>
+        <tr><td><span class="k">Göçüşme (Metatez)</span></td><td>Yan yana iki harfin <b>yer değiştirmesi</b></td><td>toprak → <span class="grn">torpak</span> · köprü → <span class="grn">körpü</span></td></tr>
+        <tr class="trap-row"><td><span class="warn">TUZAK: Aykırılaşma</span></td><td>Aynı iki harften biri başka harfe döner (Göçüşme DEĞİL!)</td><td><span class="warn">attar &gt; aktar</span> (iki 't'den biri 'k' olmuş!)</td></tr>
+        <tr><td><span class="k">Ünlü Birleşmesi</span></td><td>İki kelime birleşirken ortadaki ünlü düşer</td><td>pazar ertesi → <span class="grn">pazartesi</span></td></tr>
+        <tr><td><span class="k">Ünsüz İkizleşmesi</span></td><td>Vurguyla bir harfin çift söylenmesi</td><td>aferin → <span class="grn">afferin</span> · evet → <span class="grn">evvet</span></td></tr>
+        <tr><td><span class="k">Süreklileşme</span></td><td>Sert/süreksiz harf yumuşak akıcıya döner</td><td>beg &gt; <span class="grn">bey</span></td></tr>
+        <tr><td><span class="k">Kalınlaşma / İncelme</span></td><td>İnce ünlü kalınlaşır / kalın ünlü incelir</td><td>teñri &gt; <span class="grn">tanrı</span> (kalın) · yaşıl &gt; <span class="grn">yeşil</span> (ince)</td></tr>
+      </table></div>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>KART 3 · Anlambilim</h2><span class="pill">11 Soru Gelir</span></div>
-      <ul class="list">
-        <li><span class="hi">Temel / Yan / Mecaz Anlam:</span><br>
-          • <span class="k">Temel:</span> ilk anlam (<i>buzdolabından soğuk su</i>)<br>
-          • <span class="k">Yan:</span> temel anlamdan kopmadan benzerlik (<i>gömleğin kolu, dağ başı</i>)<br>
-          • <span class="k">Mecaz:</span> tamamen uzaklaşmış (<i>ağır sözler, soğuk bakış, soğuk espri</i>)
-        </li>
-        <li><span class="hi">Eşseslilik vs Çokanlamlılık:</span><br>
-          • <span class="k">Eşseslilik (Sesteş):</span> yazılış aynı, anlamlar <span class="warn">İLGİSİZ</span> (<i>yüz: 100 / surat</i>)<br>
-          • <span class="k">Çokanlamlılık:</span> anlamlar <span class="grn">İLGİLİ</span> (<i>baş, oyun, kol</i>)<br>
-          • <span class="k">Eşanlamlı:</span> <i>okul – mektep, cevap – yanıt</i> · <span class="k">Karşıt:</span> <i>erken – geç</i>
-        </li>
-        <li><span class="hi">Deyim Aktarmaları &amp; Ad Aktarması:</span><br>
-          • <span class="k">İnsandan doğaya:</span> <i>dağ başı</i> · <span class="k">Doğadan insana:</span> <i>aslan gibi, tilki</i><br>
-          • <span class="k">Doğadaki nesneler arası:</span> <i>kuşburnu</i> · <span class="k">Somutlaştırma:</span> <i>ezmek = sindirmek</i><br>
-          • <span class="k">Duyular arası:</span> <i>sıcak ses, tatlı bakış</i><br>
-          • <span class="grn">Ad Aktarması:</span> benzetmesiz ilgili adla anma (<i>ekran = TV, salon alkışladı = seyirciler</i>)
-        </li>
-        <li class="trap"><span class="warn">Anlam Değişmeleri (HOCA BU 6 ÖRNEĞİ BİREBİR SORDU!):</span><br>
-          • <span class="k">Daralma:</span> <i>oğlan</i> (tüm çocuk → erkek çocuk)<br>
-          • <span class="k">Genişleme:</span> <i>yıldız</i> (gök cismi → ünlü sanatçı)<br>
-          • <span class="k">Genelleşme:</span> <i>selpak, dizel</i> (marka → tüm tür)<br>
-          • <span class="grn">İyileşme:</span> <i>yavuz</i> (kötü → iyi), <i>mareşal</i> (at bakıcısı → en yüksek rütbe)<br>
-          • <span class="warn">Kötüleşme (TUZAK!):</span> <i>uşak</i> (çocuk → hizmetçi), <i>herif</i> — <b>iyileşme DEĞİL!</b><br>
-          • <span class="k">Kayma:</span> <i>üzmek, ucuz</i>
-        </li>
-      </ul>
+      <div class="card-h"><h2>3. BÖLÜM · Anlambilim</h2><span class="pill">11 Soru</span></div>
+
+      <div class="subh">A) Anlam Türleri &amp; İlişkileri</div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Kavram</th><th>Ne Demek?</th><th>Hocanın Örneği</th></tr>
+        <tr><td><span class="k">Temel Anlam</span></td><td>Kelimeyi duyunca akla gelen ilk anlam</td><td>Buzdolabından <span class="grn">soğuk su</span> aldı</td></tr>
+        <tr><td><span class="k">Yan Anlam</span></td><td>İlk anlamdan kopmadan benzerlik yoluyla</td><td><span class="grn">Gömleğin kolu</span> yırtılmış</td></tr>
+        <tr><td><span class="k">Mecaz Anlam</span></td><td>Gerçek anlamdan tamamen uzaklaşmış</td><td>Bu <span class="grn">ağır sözleri</span> hak etmedim / soğuk bakış</td></tr>
+        <tr><td><span class="k">Eşseslilik (Sesteş)</span></td><td>Yazılış aynı, anlamlar <b>İLGİSİZ</b></td><td><span class="amb">yüz</span> (100 sayısı ile surat arasında bağ yok)</td></tr>
+        <tr><td><span class="k">Çokanlamlılık</span></td><td>Anlamlar birbiriyle <b>İLGİLİ</b></td><td><span class="grn">baş</span> (insan başı, dağ başı, satır başı)</td></tr>
+        <tr><td><span class="k">Eşanlamlı / Karşıt</span></td><td>Aynı anlam / Zıt anlam</td><td>okul – mektep (eş) · erken – geç (karşıt)</td></tr>
+      </table></div>
+
+      <div class="subh">B) Aktarmalar (Benzetme ve İlişki)</div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Tür</th><th>Ne Oluyor?</th><th>Örnek</th></tr>
+        <tr><td><span class="k">İnsandan Doğaya</span></td><td>İnsan organı doğaya verilir</td><td>dağ başı, masanın ayağı</td></tr>
+        <tr><td><span class="k">Doğadan İnsana</span></td><td>Hayvan/doğa özelliği insana verilir</td><td>aslan gibi, tilki</td></tr>
+        <tr><td><span class="k">Duyular Arası</span></td><td>Bir duyu başka duyuya aktarılır</td><td><span class="grn">sıcak ses</span>, tatlı gülüş</td></tr>
+        <tr><td><span class="k">Somutlaştırma</span></td><td>Soyut şeyi elle tutulur kelimeyle anlatma</td><td>ezmek (= sindirmek)</td></tr>
+        <tr><td><span class="k">Ad Aktarması</span></td><td>Benzetme YOK, ilgili başka adla söyleme</td><td><span class="grn">ekran</span> (= TV), <span class="grn">salondakiler</span> (= seyirciler)</td></tr>
+      </table></div>
+
+      <div class="subh">C) Anlam Değişmeleri (Hoca Hepsini Birebir Sordu!)</div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Olay</th><th>Eski → Yeni Anlam</th><th>Örnek</th></tr>
+        <tr><td><span class="k">Anlam Daralması</span></td><td>Genişti → daraldı</td><td><span class="grn">oğlan</span> (tüm çocuklar → sadece erkek çocuk)</td></tr>
+        <tr><td><span class="k">Anlam Genişlemesi</span></td><td>Dardı → genişledi</td><td><span class="grn">yıldız</span> (gök cismi → ünlü sanatçı)</td></tr>
+        <tr><td><span class="k">Genelleşme</span></td><td>Tek bir marka → tüm türün adı</td><td><span class="grn">selpak</span> (tüm kâğıt mendiller), dizel</td></tr>
+        <tr><td><span class="k">Anlam İyileşmesi</span></td><td>Kötü/düşüktü → iyi/yüksek oldu</td><td><span class="grn">yavuz</span> (kötü→iyi), <span class="grn">mareşal</span> (at bakıcısı→en üst rütbe)</td></tr>
+        <tr class="trap-row"><td><span class="warn">TUZAK: Kötüleşme</span></td><td>İyi/normaldi → aşağı/kötü oldu</td><td><span class="warn">uşak</span> (çocuk → hizmetçi), herif — <b>İyileşme DEĞİL!</b></td></tr>
+        <tr><td><span class="k">Anlam Kayması</span></td><td>Bambaşka anlama geçti</td><td>üzmek, ucuz</td></tr>
+      </table></div>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>KART 4 · Okuduğunu Anlama &amp; Sıralama</h2><span class="pill">4 Soru</span></div>
-      <ul class="list">
-        <li><span class="hi">Paragraf Analizi:</span> Olayda <b>engel</b> = kahramanın hedefini zorlaştıran kriz (örn. <i>bileğini burkması</i>); <b>sonuç</b> = olayın nasıl bittiği (<i>şampiyon yapması</i>).</li>
-        <li><span class="hi">Olay Sıralama Formülü:</span> <b>"Önce"</b> veya giriş tanıtan cümle <b>1. sırada</b>; mevsim/zaman akışı (<i>ekim/sonbahar → kış → bahar → yaz</i>); <b>"Sonunda"</b> cümlesi <b>en sonda</b>!</li>
-      </ul>
+      <div class="card-h"><h2>4. BÖLÜM · Paragraf &amp; Sıralama</h2><span class="pill">4 Soru</span></div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Soru Tipi</th><th>Nasıl Çözülür?</th><th>Örnek</th></tr>
+        <tr><td><span class="k">Engel Nedir?</span></td><td>Kahramanın önünü kesen sorun/kriz</td><td>Burak'ın bileğini burkması</td></tr>
+        <tr><td><span class="k">Sonuç Nedir?</span></td><td>Olayın sonunda ne olduğu</td><td>Sahaya çıkıp takımını şampiyon yapması</td></tr>
+        <tr><td><span class="k">Olay Sıralama</span></td><td><b>"Önce"</b> başa → mevsim sırası (ekim→kış→bahar→yaz) → <b>"Sonunda"</b> en sona</td><td>Önce sürdü → ekimde ekti → kış/bahar büyüdü → yazın biçti</td></tr>
+      </table></div>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>KART 5 · Sabahattin Ali: Kağnı &amp; Ses</h2><span class="pill">GARANTİ 4 Soru</span></div>
-      <ul class="list">
-        <li class="gold"><span class="amb">Yazar &amp; Tarihler:</span> <span class="k">Kağnı (1936)</span> ve <span class="k">Ses (1937)</span> — Yazarı <span class="grn">Sabahattin Ali</span> (aynı adlı hikâye kitaplarında yer alır).</li>
-        <li><span class="hi">Kağnı Hikâyesi:</span> Köyün güçlü ağası <span class="k">Mevlüt Ağa</span>'nın oğlu, fakir <span class="k">Sarı Mehmet</span>'i öldürür. Köyün ihtiyarları güçlü Mevlüt Ağa'nın yanında durup anneyi davacı olmaktan vazgeçirmeye çalışır. <span class="grn">Sarı Mehmet'in annesi:</span> <b>oğlu öldürülen, köyde arkasında duran kimsesi olmayan yaşlı ve çaresiz bir kadındır.</b> Oğlunun cesedini kağnıyla tek başına kasabaya götürür.</li>
-        <li><span class="hi">Ses Hikâyesi:</span> Yol yapımında çalışan <span class="k">Sivaslı Ali</span>, geçimini <span class="grn">oradan oraya giderek amelelik yaparak</span> sağlar (sabit adresi yoktur). Müzik öğretmeni onun harika saz/türkü sesini duyup Ankara'da sınava çağırır. Ali soğuk sınav odasında gerilip <i>"Ben o odada bir türlü sesimi bulamadım"</i> der.</li>
-        <li class="ok"><span class="grn">Ses Hikâyesinin Temel Düşüncesi:</span> <b>Köyden gelen doğal bir yeteneğin, yabancısı olduğu şehir ortamında kaybolması!</b></li>
-      </ul>
+      <div class="card-h"><h2>5. BÖLÜM · Sabahattin Ali: Kağnı &amp; Ses</h2><span class="pill">GARANTİ 4 Soru</span></div>
+      <div class="tbl-wrap"><table class="t">
+        <tr><th>Soru</th><th>Net Cevap</th></tr>
+        <tr><td><span class="k">Yazarı ve Tarihleri?</span></td><td><span class="grn">Sabahattin Ali</span> · <b>Kağnı (1936)</b> ve <b>Ses (1937)</b></td></tr>
+        <tr><td><span class="k">Kağnı'da Olay Ne?</span></td><td>Güçlü <b>Mevlüt Ağa</b>'nın oğlu, fakir <b>Sarı Mehmet</b>'i öldürür. Köy ihtiyarları ağadan korkup kadını davadan vazgeçirmeye çalışır. Anne oğlunun cesedini kağnıyla tek başına kasabaya taşır.</td></tr>
+        <tr><td><span class="k">Sarı Mehmet'in Annesi Kim?</span></td><td><span class="grn">Oğlu öldürülen, köyde arkasında duran kimsesi olmayan yaşlı ve çaresiz bir kadın.</span></td></tr>
+        <tr><td><span class="k">Ses'te Sivaslı Ali Ne İş Yapar?</span></td><td><span class="grn">Oradan oraya giderek amelelik yapar</span> (sabit bir adresi bile yoktur).</td></tr>
+        <tr><td><span class="k">Ses'in Ana Fikri Nedir?</span></td><td><span class="grn">Köyden gelen doğal bir yeteneğin, yabancısı olduğu şehir ortamında kaybolması.</span> (Ankara'daki sınavda <i>"Ben o odada bir türlü sesimi bulamadım"</i> der.)</td></tr>
+      </table></div>
     </div>
   </section>
 
